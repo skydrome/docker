@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
 
-ARG ALPINE_VERSION=3.24
+ARG ALPINE_VERSION=3.25
 
 ARG TCL_VER=9.1.0
-ARG LLVM=22
+ARG LLVM=23
 
 ARG CC=clang
 ARG CCWARN="-Wno-deprecated-non-prototype -Wno-incompatible-library-redeclaration"
@@ -102,7 +102,9 @@ set -ex
 cd eggdrop
 git rev-parse HEAD
     [[ ! -f configure ]] && ./autogen.sh
-    patch -Np1 -i ../egg-force-cross.patch
+    sed -i configure \
+        -e 's|EGG_CROSS_COMPILING=no|EGG_CROSS_COMPILING=yes|' \
+        -e 's|cross_compiling=no|cross_compiling=yes|'
 
     ./configure \
         --host=$SYSROOT --build=$BUILDHOST \

@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
-ARG ALPINE_VERSION=3.24
-ARG LLVM=22
+ARG ALPINE_VERSION=3.25
+ARG LLVM=23
 
 ARG CC=xx-clang
 ARG CCWARN="-Wno-deprecated-non-prototype -Wno-shorten-64-to-32 -Wno-format"
@@ -57,7 +57,7 @@ set -ex
     ln -s /$SYSROOT/usr/lib/llvm${LLVM}/lib/clang/${LLVM}/lib/$SYSROOT/libclang_rt.builtins-armhf.a libclang_rt.builtins.a
 EOF
 
-ADD --keep-git-dir=true "https://gitlab.torproject.org/tpo/core/tor.git#maint-0.4.9" tor
+ADD --keep-git-dir=true "https://gitlab.torproject.org/tpo/core/tor.git?tag=tor-0.4.9.18" tor
 RUN <<EOF
 set -ex
 cd tor
@@ -97,7 +97,7 @@ cd tor
     tree /opt/usr
 EOF
 
-ADD --keep-git-dir=true "https://gitlab.torproject.org/tpo/core/arti.git#arti-v2.6.0" arti
+ADD --keep-git-dir=true "https://gitlab.torproject.org/tpo/core/arti.git?tag=arti-v2.8.0" arti
 ENV CARGO_PROFILE_RELEASE_DEBUG=false
 ENV CARGO_PROFILE_RELEASE_STRIP=symbols
 
@@ -161,7 +161,7 @@ EOF
 USER tor
 VOLUME /tor-data
 ENTRYPOINT ["/entrypoint.sh"]
-HEALTHCHECK --interval=60m CMD /healthcheck.sh
+HEALTHCHECK --interval=24h CMD /healthcheck.sh
 STOPSIGNAL SIGINT
 
 LABEL org.opencontainers.image.source="https://github.com/skydrome/docker/tree/master/tor"

@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
-ARG ALPINE_VERSION=3.24
-ARG LLVM=22
+ARG ALPINE_VERSION=3.25
+ARG LLVM=23
 
 ARG CCWARN="-Wno-deprecated-non-prototype -Wno-deprecated-declarations"
 ARG CXXFLAGS="-O3 -pipe -march=armv7-a -mtune=cortex-a15 -mfloat-abi=hard -mfpu=neon-vfpv4 -mthumb -fomit-frame-pointer -flto -ffunction-sections -fdata-sections -stdlib=libc++ -DNDEBUG ${CCWARN}"
